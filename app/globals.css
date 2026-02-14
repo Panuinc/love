@@ -3,6 +3,11 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --pink-light: #fce4ec;
+  --pink: #f48fb1;
+  --pink-dark: #e91e63;
+  --red: #e53935;
+  --gold: #ffd700;
 }
 
 @theme inline {
@@ -12,15 +17,505 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Geist Sans", Arial, Helvetica, sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   Valentine Page
+   ============================================ */
+
+.valentine-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 25%, #f48fb1 50%, #ec407a 75%, #e91e63 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.valentine-main {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 2rem;
+}
+
+/* ============================================
+   Floating Hearts
+   ============================================ */
+
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -60px;
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   Intro Section
+   ============================================ */
+
+.intro-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease;
+}
+
+.intro-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.big-heart-pulse {
+  font-size: 100px;
+  animation: heartbeat 1.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(233, 30, 99, 0.5));
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+  60% { transform: scale(1); }
+}
+
+.valentine-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: white;
+  text-align: center;
+  text-shadow: 0 4px 20px rgba(136, 14, 79, 0.4);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.valentine-subtitle {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  margin: 0;
+  animation: fadeInUp 1s ease 0.5s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Sparkle Button
+   ============================================ */
+
+.sparkle-btn {
+  position: relative;
+  padding: 16px 40px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ff6b9d, #e91e63, #ff4081);
+  background-size: 200% 200%;
+  animation: btnGradient 3s ease infinite;
+  color: white;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 4px 20px rgba(233, 30, 99, 0.4),
+    0 0 40px rgba(255, 107, 157, 0.2);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.sparkle-btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 52px;
+  background: linear-gradient(135deg, #ff6b9d, #ffd700, #ff4081, #ffd700);
+  background-size: 400% 400%;
+  animation: borderGlow 3s ease infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sparkle-btn:hover::before {
+  opacity: 1;
+}
+
+.sparkle-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow:
+    0 8px 30px rgba(233, 30, 99, 0.5),
+    0 0 60px rgba(255, 107, 157, 0.3);
+}
+
+.sparkle-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes btnGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes borderGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.sparkle-btn-text {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   Envelope
+   ============================================ */
+
+.envelope-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  cursor: pointer;
+  animation: fadeInUp 0.8s ease both;
+}
+
+.envelope {
+  position: relative;
+  width: 220px;
+  height: 160px;
+  transition: transform 0.3s ease;
+}
+
+.envelope-wrapper:hover .envelope {
+  transform: scale(1.05);
+}
+
+.envelope-body {
+  position: absolute;
+  bottom: 0;
+  width: 220px;
+  height: 140px;
+  background: linear-gradient(135deg, #fff5f5, #ffe0e6);
+  border-radius: 8px;
+  box-shadow:
+    0 10px 40px rgba(136, 14, 79, 0.3),
+    inset 0 -4px 10px rgba(233, 30, 99, 0.1);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope-body::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(
+    to bottom right,
+    transparent 49.5%,
+    #f8bbd0 50%
+  );
+  opacity: 0.3;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-top: 90px solid #f48fb1;
+  z-index: 2;
+  filter: drop-shadow(0 4px 6px rgba(136, 14, 79, 0.2));
+  transform-origin: top center;
+  animation: flapWiggle 2s ease-in-out infinite;
+}
+
+@keyframes flapWiggle {
+  0%, 100% { transform: rotateX(0deg); }
+  50% { transform: rotateX(15deg); }
+}
+
+.envelope-letter {
+  position: relative;
+  z-index: 1;
+  animation: letterPeek 2s ease-in-out infinite;
+}
+
+@keyframes letterPeek {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.letter-icon {
+  font-size: 48px;
+  margin: 0;
+}
+
+.tap-hint {
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  text-shadow: 0 2px 8px rgba(136, 14, 79, 0.3);
+  animation: pulse 2s ease-in-out infinite;
+  margin: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* ============================================
+   Love Letter
+   ============================================ */
+
+.letter-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  animation: fadeInUp 0.8s ease both;
+  width: 100%;
+  max-width: 440px;
+}
+
+.love-letter {
+  background: linear-gradient(180deg, #fffdf7 0%, #fff8f0 100%);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  box-shadow:
+    0 20px 60px rgba(136, 14, 79, 0.25),
+    0 0 0 1px rgba(233, 30, 99, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+.love-letter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #e91e63, #ff4081, #f48fb1, #ff4081, #e91e63);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.letter-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.letter-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #c2185b;
+  margin: 0;
+}
+
+.letter-rose {
+  font-size: 1.5rem;
+  animation: sway 3s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.letter-greeting {
+  font-size: 1.15rem;
+  color: #880e4f;
+  font-weight: 600;
+  margin: 0;
+}
+
+.letter-message-box {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, rgba(248, 187, 208, 0.2), rgba(252, 228, 236, 0.3));
+  border-radius: 12px;
+  border: 1px solid rgba(233, 30, 99, 0.1);
+}
+
+.letter-message {
+  font-size: 1.2rem;
+  color: #ad1457;
+  font-weight: 500;
+  line-height: 1.8;
+  margin: 0;
+  animation: messageIn 0.6s ease both;
+  font-style: italic;
+}
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter-closing {
+  font-size: 1.1rem;
+  color: #c2185b;
+  font-weight: 600;
+  margin: 0;
+}
+
+.letter-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.heart-divider {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.heart-divider span:nth-child(1) { animation: twinkle 1.5s ease-in-out 0s infinite; }
+.heart-divider span:nth-child(2) { animation: twinkle 1.5s ease-in-out 0.3s infinite; }
+.heart-divider span:nth-child(3) { animation: twinkle 1.5s ease-in-out 0.6s infinite; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.letter-date {
+  font-size: 0.85rem;
+  color: #e91e63;
+  opacity: 0.6;
+  margin: 0;
+}
+
+/* ============================================
+   Envelope Section
+   ============================================ */
+
+.envelope-section {
+  animation: fadeInUp 0.8s ease both;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 480px) {
+  .valentine-title {
+    font-size: 2.2rem;
+  }
+
+  .love-letter {
+    padding: 2rem 1.5rem;
+  }
+
+  .letter-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .letter-message {
+    font-size: 1.05rem;
+  }
+
+  .big-heart-pulse {
+    font-size: 72px;
+  }
 }

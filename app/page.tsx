@@ -1,64 +1,194 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState, useEffect, useCallback } from "react";
+
+const HEART_EMOJIS = ["💖", "💕", "💗", "💓", "💝", "💘", "❤️", "🩷", "🌹"];
+const MESSAGES = [
+  "เธอคือคนพิเศษที่สุดในโลกของฉัน",
+  "ทุกวันที่มีเธอคือวันที่ดีที่สุด",
+  "หัวใจของฉันเต้นเพื่อเธอคนเดียว",
+  "รักเธอมากกว่าที่คำพูดจะบรรยายได้",
+  "เธอคือความหมายของคำว่า 'รัก'",
+  "ขอบคุณที่เข้ามาเป็นส่วนหนึ่งของชีวิต",
+];
+
+interface FloatingHeart {
+  id: number;
+  emoji: string;
+  left: number;
+  size: number;
+  duration: number;
+  delay: number;
+}
+
+function FloatingHearts() {
+  const [hearts, setHearts] = useState<FloatingHeart[]>([]);
+
+  useEffect(() => {
+    const generated: FloatingHeart[] = Array.from({ length: 30 }, (_, i) => ({
+      id: i,
+      emoji: HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)],
+      left: Math.random() * 100,
+      size: Math.random() * 24 + 14,
+      duration: Math.random() * 6 + 6,
+      delay: Math.random() * 8,
+    }));
+    setHearts(generated);
+  }, []);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="floating-hearts">
+      {hearts.map((heart) => (
+        <span
+          key={heart.id}
+          className="floating-heart"
+          style={{
+            left: `${heart.left}%`,
+            fontSize: `${heart.size}px`,
+            animationDuration: `${heart.duration}s`,
+            animationDelay: `${heart.delay}s`,
+          }}
+        >
+          {heart.emoji}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Envelope({
+  isOpen,
+  onClick,
+}: {
+  isOpen: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <div
+      className={`envelope-wrapper ${isOpen ? "open" : ""}`}
+      onClick={onClick}
+    >
+      <div className="envelope">
+        <div className="envelope-flap" />
+        <div className="envelope-body">
+          <div className="envelope-letter">
+            <p className="letter-icon">💌</p>
+          </div>
+        </div>
+      </div>
+      {!isOpen && (
+        <p className="tap-hint">แตะเพื่อเปิดจดหมาย</p>
+      )}
+    </div>
+  );
+}
+
+function LoveLetter() {
+  const [currentMsg, setCurrentMsg] = useState(0);
+
+  const nextMessage = useCallback(() => {
+    setCurrentMsg((prev) => (prev + 1) % MESSAGES.length);
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(nextMessage, 4000);
+    return () => clearInterval(interval);
+  }, [nextMessage]);
+
+  return (
+    <div className="love-letter">
+      <div className="letter-header">
+        <span className="letter-rose">🌹</span>
+        <h2>ถึงคนที่รักที่สุด</h2>
+        <span className="letter-rose">🌹</span>
+      </div>
+
+      <div className="letter-body">
+        <p className="letter-greeting">สุขสันต์วันวาเลนไทน์นะคะ/ครับ 💕</p>
+
+        <div className="letter-message-box">
+          <p className="letter-message" key={currentMsg}>
+            &ldquo;{MESSAGES[currentMsg]}&rdquo;
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <p className="letter-closing">
+          วันนี้และทุกๆ วัน ฉันรักเธอ
+        </p>
+      </div>
+
+      <div className="letter-footer">
+        <div className="heart-divider">
+          <span>💗</span>
+          <span>💗</span>
+          <span>💗</span>
         </div>
+        <p className="letter-date">14 กุมภาพันธ์ 2569</p>
+      </div>
+    </div>
+  );
+}
+
+function SparkleButton({
+  onClick,
+  children,
+}: {
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button className="sparkle-btn" onClick={onClick}>
+      <span className="sparkle-btn-text">{children}</span>
+    </button>
+  );
+}
+
+export default function Home() {
+  const [stage, setStage] = useState<"intro" | "envelope" | "letter">("intro");
+  const [showContent, setShowContent] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowContent(true), 500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleEnvelopeOpen = () => {
+    setTimeout(() => setStage("letter"), 800);
+  };
+
+  return (
+    <div className="valentine-page">
+      <FloatingHearts />
+
+      <main className="valentine-main">
+        {stage === "intro" && (
+          <div className={`intro-section ${showContent ? "visible" : ""}`}>
+            <div className="big-heart-pulse">💖</div>
+            <h1 className="valentine-title">Happy Valentine&apos;s Day</h1>
+            <p className="valentine-subtitle">มีอะไรพิเศษรอเธออยู่...</p>
+            <SparkleButton onClick={() => setStage("envelope")}>
+              เปิดเซอร์ไพรส์ 🎁
+            </SparkleButton>
+          </div>
+        )}
+
+        {stage === "envelope" && (
+          <div className="envelope-section">
+            <Envelope
+              isOpen={false}
+              onClick={handleEnvelopeOpen}
+            />
+          </div>
+        )}
+
+        {stage === "letter" && (
+          <div className="letter-section">
+            <LoveLetter />
+            <SparkleButton onClick={() => setStage("intro")}>
+              กลับไปดูอีกครั้ง 💕
+            </SparkleButton>
+          </div>
+        )}
       </main>
     </div>
   );
